@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4eee9" />
+  <title>Аиданың Қыз Ұзатуы</title>
+
+  <style>
+    :root {
+      --bg: #f4eee9;
+      --paper: #f7f3f0;
+      --text: #8a5f45;
+      --title: #9b6a48;
+      --gold: #b99052;
+      --line: rgba(155,106,72,.28);
+      --shadow: rgba(60, 40, 25, .18);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(244,238,233,.84), rgba(244,238,233,.92)),
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,.9), transparent 38%),
+        radial-gradient(circle at 80% 100%, rgba(206,172,118,.28), transparent 36%);
+      overflow-x: hidden;
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      opacity: .12;
+      background:
+        linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.65)),
+        url("photo-1.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(1px);
+      transform: scale(1.02);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 480px);
+      margin: 0 auto;
+      padding: 22px 14px 42px;
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100vh - 44px);
+      margin-bottom: 22px;
+      border: 1px solid rgba(95, 70, 55, .28);
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(247,243,240,.96));
+      box-shadow: 0 20px 55px var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background:
+        radial-gradient(16px 16px at 24px 30px, rgba(210,176,111,.9), transparent 70%),
+        radial-gradient(21px 20px at 90px 40px, rgba(178,137,82,.85), transparent 72%),
+        radial-gradient(18px 18px at 160px 34px, rgba(216,187,128,.9), transparent 70%),
+        radial-gradient(24px 20px at 230px 42px, rgba(174,127,76,.82), transparent 72%),
+        radial-gradient(18px 18px at 305px 30px, rgba(214,183,124,.85), transparent 70%),
+        linear-gradient(95deg, transparent 0 4%, rgba(180,137,82,.9) 8%, rgba(230,205,151,.95) 18%, rgba(147,100,55,.85) 32%, rgba(227,197,132,.92) 44%, rgba(168,122,75,.9) 59%, rgba(231,205,148,.95) 72%, rgba(158,113,64,.86) 88%, transparent 96%);
+      background-size: 360px 76px, 100% 76px;
+      opacity: .9;
+      z-index: 2;
+      filter: drop-shadow(0 7px 8px rgba(65,43,25,.16));
+      pointer-events: none;
+    }
+
+    .card::before { top: 0; transform: rotate(-2deg) translateY(-26px); }
+    .card::after { bottom: 0; transform: rotate(2deg) translateY(32px); }
+
+    .photo-block {
+      margin: -34px -24px 28px;
+      height: 45vh;
+      min-height: 310px;
+      max-height: 430px;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,.06), rgba(247,243,240,.3) 62%, rgba(247,243,240,1)),
+        url("photo-1.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .photo-block.second {
+      background-image:
+        linear-gradient(to bottom, rgba(255,255,255,.02), rgba(247,243,240,.25) 62%, rgba(247,243,240,1)),
+        url("photo-2.jpg");
+    }
+
+    .photo-block.third {
+      background-image:
+        linear-gradient(to bottom, rgba(255,255,255,.02), rgba(247,243,240,.25) 62%, rgba(247,243,240,1)),
+        url("photo-3.jpg");
+    }
+
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      color: rgba(122, 89, 65, .7);
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,.15), rgba(247,243,240,.7)),
+        radial-gradient(circle at 50% 35%, rgba(205,174,116,.35), transparent 35%),
+        linear-gradient(135deg, #eee2d6, #fffaf4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .small {
+      margin: 0 0 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .script {
+      margin: 0;
+      font-size: clamp(42px, 14vw, 64px);
+      line-height: .95;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--title);
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .script.small-script {
+      font-size: clamp(38px, 12vw, 56px);
+      margin-bottom: 18px;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: clamp(26px, 8.5vw, 40px);
+      line-height: 1.28;
+      font-weight: 400;
+      color: var(--title);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .paragraph {
+      margin: 18px auto 0;
+      max-width: 370px;
+      font-size: clamp(19px, 5.5vw, 25px);
+      line-height: 1.55;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .normal-text {
+      margin: 14px auto 0;
+      max-width: 370px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .divider {
+      margin: 26px auto;
+      width: 145px;
+      height: 16px;
+      background:
+        linear-gradient(90deg, transparent 0 18%, var(--gold) 18% 42%, transparent 42% 58%, var(--gold) 58% 82%, transparent 82%),
+        radial-gradient(circle at center, var(--gold) 0 4px, transparent 5px);
+      opacity: .82;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      opacity: .78;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .leaf::before,
+    .leaf::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(181, 144, 82, .56);
+      background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(207,196,218,.32), rgba(210,74,74,.15));
+      transform: rotate(-35deg);
+      border-radius: 100% 0 100% 0;
+    }
+
+    .leaf::before { width: 78px; height: 36px; left: 12px; top: 32px; }
+    .leaf::after { width: 62px; height: 30px; left: 54px; top: 74px; transform: rotate(-12deg); }
+    .leaf.top-left { top: 44px; left: 4px; transform: rotate(15deg); }
+    .leaf.bottom-right { bottom: 34px; right: -6px; transform: rotate(190deg); }
+
+    .play-button {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(40, 40, 40, .72);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      z-index: 10;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    }
+
+    .seal {
+      position: fixed;
+      right: -38px;
+      bottom: -42px;
+      width: 178px;
+      height: 178px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 0 47%, rgba(255,255,255,.06) 48% 52%, transparent 53%),
+        linear-gradient(135deg, #0f2e3a, #173f4c);
+      color: #d6d29b;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0,0,0,.24);
+      pointer-events: none;
+    }
+
+    .seal strong { display: block; font-size: 58px; line-height: .75; letter-spacing: -3px; font-weight: 400; }
+    .seal span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .8px; color: rgba(214, 210, 155, .86); }
+
+    .date-box {
+      margin: 28px auto 0;
+      max-width: 380px;
+      padding: 20px 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date-line {
+      font-size: clamp(24px, 7vw, 34px);
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--title);
+    }
+
+    .calendar {
+      width: 100%;
+      max-width: 390px;
+      margin: 34px auto 0;
+      color: #aa7438;
+    }
+
+    .calendar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: clamp(27px, 8vw, 40px);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .weekdays,
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      gap: 7px;
+    }
+
+    .weekdays {
+      border: 1px solid rgba(170,116,56,.55);
+      border-radius: 999px;
+      padding: 7px 5px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .days div {
+      position: relative;
+      min-height: 31px;
+      font-size: 23px;
+      line-height: 31px;
+    }
+
+    .days .empty { opacity: 0; }
+
+    .marked { color: var(--title); }
+    .marked::after {
+      content: "";
+      position: absolute;
+      inset: -5px 3px -3px;
+      border: 2px solid rgba(155,106,72,.65);
+      border-radius: 50%;
+      transform: rotate(-16deg);
+    }
+
+    .venue {
+      margin: 20px auto 0;
+      font-size: clamp(20px, 6vw, 29px);
+      line-height: 1.55;
+      text-transform: uppercase;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+
+    .venue .name {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: clamp(40px, 13vw, 58px);
+      line-height: .95;
+      font-style: italic;
+      color: var(--title);
+      text-transform: none;
+    }
+
+    .map-btn,
+    .submit-btn,
+    .reset-btn {
+      width: 100%;
+      max-width: 360px;
+      margin: 22px auto 0;
+      border: 1px solid rgba(155,106,72,.32);
+      border-radius: 999px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      background: linear-gradient(135deg, #b99052, #8f5e35);
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(143,94,53,.22);
+    }
+
+    .reset-btn {
+      margin-top: 10px;
+      background: rgba(255,255,255,.52);
+      color: var(--title);
+      box-shadow: none;
+    }
+
+    .form {
+      width: 100%;
+      max-width: 370px;
+      margin: 24px auto 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--title);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 6px 0 12px;
+    }
+
+    .choice { position: relative; }
+    .choice input { position: absolute; opacity: 0; }
+
+    .choice span {
+      display: grid;
+      place-items: center;
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.62);
+      color: var(--title);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .choice input:checked + span {
+      background: linear-gradient(135deg, #b99052, #8f5e35);
+      color: white;
+      border-color: transparent;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 0;
+      padding: 13px 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.62);
+      color: var(--title);
+      cursor: pointer;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #9b6a48;
+      flex: 0 0 auto;
+    }
+
+    .success {
+      display: none;
+      margin: 14px auto 0;
+      max-width: 360px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(127, 107, 65, .12);
+      color: var(--title);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 370px;
+      margin: 24px auto 0;
+    }
+
+    .count {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.58);
+      padding: 12px 4px;
+    }
+
+    .count b {
+      display: block;
+      font-size: 24px;
+      color: var(--title);
+      line-height: 1;
+    }
+
+    .count span {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fade .8s ease forwards;
+    }
+
+    .d1 { animation-delay: .12s; }
+    .d2 { animation-delay: .24s; }
+    .d3 { animation-delay: .36s; }
+
+    @keyframes fade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 380px) {
+      .app { padding-left: 9px; padding-right: 9px; }
+      .card { padding-left: 18px; padding-right: 18px; }
+      .photo-block { margin-left: -18px; margin-right: -18px; }
+      .days div { font-size: 20px; }
+      .seal { width: 152px; height: 152px; }
+      .seal strong { font-size: 49px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-photo"></div>
+
+  <button class="play-button" id="musicBtn" type="button" aria-label="Музыканы қосу">▶</button>
+  <audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="seal">
+    <div>
+      <strong>QŪ</strong>
+      <span>QYZ UZATU ONLINE</span>
+    </div>
+  </div>
+
+  <main class="app">
+    <section class="card">
+      <div class="photo-block photo-placeholder">
+        <div>
+          <p class="small">Мұнда фото қойылады</p>
+          <p class="normal-text">photo-1.jpg</p>
+        </div>
+      </div>
+
+      <p class="small fade">Qyz Uzatu</p>
+      <h1 class="script fade d1">Aida</h1>
+      <p class="main-title fade d2">Қыз ұзату салтанаты</p>
+
+      <button class="map-btn fade d3" id="openBtn" type="button">🎵 Шақыруды ашу</button>
+    </section>
+
+    <section class="card">
+      <span class="leaf top-left"></span>
+      <h2 class="script small-script">Құрметті</h2>
+      <p class="paragraph">
+        Ағайын-туыс, бауырлар,<br>
+        құда-жекжат,<br>
+        нағашы-жиен, бөлелер,<br>
+        құрбы-құрдас,<br>
+        дос-жарандар, әріптестер,<br>
+        көршілер!
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="photo-block second photo-placeholder">
+        <div>
+          <p class="small">Мұнда фото қойылады</p>
+          <p class="normal-text">photo-2.jpg</p>
+        </div>
+      </div>
+
+      <p class="main-title">Сіздерді аяулы қызымыз</p>
+      <h2 class="script small-script">Аиданың</h2>
+      <p class="paragraph">
+        ұзату тойына арналған<br>
+        салтанатты ақ дастарханымыздың<br>
+        қадірлі қонағы болуға шақырамыз!
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="leaf top-left"></span>
+      <h2 class="script small-script">Той салтанаты:</h2>
+
+      <div class="date-box">
+        <div class="date-line">11 қыркүйек 2026 жыл</div>
+        <div class="date-line">сағат 18:00-де</div>
+      </div>
+
+      <div class="calendar">
+        <div class="calendar-head">
+          <span>Қыркүйек</span>
+          <span>2026</span>
+        </div>
+
+        <div class="weekdays">
+          <div>ДС</div><div>СС</div><div>СР</div><div>БС</div><div>ЖМ</div><div>СБ</div><div>ЖС</div>
+        </div>
+
+        <div class="days">
+          <div class="empty">0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+          <div>7</div><div>8</div><div>9</div><div>10</div><div class="marked">11</div><div>12</div><div>13</div>
+          <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+          <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div>
+          <div>28</div><div>29</div><div>30</div><div class="empty">0</div><div class="empty">0</div><div class="empty">0</div><div class="empty">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="script small-script">Тойға дейін:</h2>
+      <p class="main-title">Қалған уақыт</p>
+
+      <div class="countdown">
+        <div class="count"><b id="daysLeft">0</b><span>күн</span></div>
+        <div class="count"><b id="hoursLeft">00</b><span>сағат</span></div>
+        <div class="count"><b id="minutesLeft">00</b><span>минут</span></div>
+        <div class="count"><b id="secondsLeft">00</b><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="leaf bottom-right"></span>
+      <h2 class="script small-script">Мекен-жайымыз:</h2>
+      <p class="venue">
+        Атырау қаласы,<br>
+        Өркен 43-я көшесі, 57а
+        <span class="name">Atyrau Hall 1</span>
+        мейрамханасы
+      </p>
+
+      <a class="map-btn" href="https://2gis.kz/atyrau/search/Atyrau%20Hall%201/firm/70000001035767227/51.852465%2C47.076018?m=51.970562%2C47.118414%2F11" target="_blank" rel="noopener">
+        📍 2GIS арқылы ашу
+      </a>
+    </section>
+
+    <section class="card">
+      <div class="photo-block third photo-placeholder">
+        <div>
+          <p class="small">Мұнда фото қойылады</p>
+          <p class="normal-text">photo-3.jpg</p>
+        </div>
+      </div>
+
+      <p class="main-title">Той иелері:</p>
+      <h2 class="script small-script">Нуржан - Нургуль</h2>
+      <div class="divider"></div>
+      <p class="paragraph">
+        Келіңіздер,<br>
+        қуанышымыздың қадірменді<br>
+        қонағы болыңыздар!
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="script small-script">Қатысуыңызды растаңыз</h2>
+      <p class="normal-text">
+        Төмендегі батырма тек белгі үшін. Ешқайда хабарлама жібермейді.
+      </p>
+
+      <form class="form" id="rsvpForm">
+        <label for="guestName">Атыңыз</label>
+        <input id="guestName" type="text" placeholder="Атыңызды жазыңыз" required />
+
+        <label>Жауабыңыз</label>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="answer" value="Келемін" required />
+            <span>Келемін</span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="answer" value="Келмеймін" required />
+            <span>Келмеймін</span>
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="withPartner" />
+          <span>Жұбайыммен келемін</span>
+        </label>
+
+        <button class="submit-btn" type="submit">Жіберу</button>
+        <button class="reset-btn" type="button" id="resetBtn">Қайта толтыру</button>
+
+        <div class="success" id="success">
+          Рақмет! Жауабыңыз белгіленді.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const eventDate = new Date("2026-09-11T18:00:00+05:00").getTime();
+
+    const d = document.getElementById("daysLeft");
+    const h = document.getElementById("hoursLeft");
+    const m = document.getElementById("minutesLeft");
+    const s = document.getElementById("secondsLeft");
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function updateCountdown() {
+      const diff = eventDate - Date.now();
+
+      if (diff <= 0) {
+        d.textContent = "0"; h.textContent = "00"; m.textContent = "00"; s.textContent = "00";
+        return;
+      }
+
+      d.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      h.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+      m.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+      s.textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const openBtn = document.getElementById("openBtn");
+
+    async function toggleMusic() {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicBtn.textContent = "❚❚";
+        } catch (e) {
+          musicBtn.textContent = "▶";
+        }
+      } else {
+        music.pause();
+        musicBtn.textContent = "▶";
+      }
+    }
+
+    musicBtn.addEventListener("click", toggleMusic);
+
+    openBtn.addEventListener("click", async () => {
+      await toggleMusic();
+      document.querySelectorAll(".card")[1].scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("guestName").value.trim();
+      const answer = document.querySelector("input[name='answer']:checked");
+
+      if (!name || !answer) return;
+      document.getElementById("success").style.display = "block";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("rsvpForm").reset();
+      document.getElementById("success").style.display = "none";
+    });
+  </script>
+</body>
+</html>
